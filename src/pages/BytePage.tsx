@@ -99,7 +99,7 @@ export function BytePage() {
                 <>
                   <p className="mt-2 text-sm text-muted">{status.reason}</p>
                   <p className="mt-2 text-sm text-muted">
-                    To enable it, add <code className="text-fg">ANTHROPIC_API_KEY</code> or <code className="text-fg">OPENAI_API_KEY</code> as a server environment
+                    To enable it, add <code className="text-fg">NVIDIA_API_KEY</code>, <code className="text-fg">ANTHROPIC_API_KEY</code> or <code className="text-fg">OPENAI_API_KEY</code> as a server environment
                     variable (see the README). Until then, use the ChatGPT tab.
                   </p>
                   <div className="mt-3 flex gap-2">

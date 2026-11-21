@@ -1,4 +1,4 @@
-import { handleChat } from './_byte'
+import { handleChat } from './_byte.js'
 
 // Vercel Function (Web-standard handler). Reads secrets from server-side env vars only.
 // `process` is read via globalThis so this file compiles without @types/node.
