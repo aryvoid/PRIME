@@ -36,6 +36,7 @@ Vercel → Project → Settings → Environment Variables:
 | Variable | Purpose |
 |---|---|
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` **or** `NVIDIA_API_KEY` | enables live Byte (NVIDIA: key from build.nvidia.com, default model `meta/llama-3.1-70b-instruct`) |
+| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | enables optional **cloud backup** (Settings → Cloud backup). Needs `BYTE_ACCESS_CODE` too. Table `public.prime_backup` with RLS on and no policies; only the server touches it. Keep a `prev` copy of the last overwritten version. |
 | `BYTE_MODEL` | optional model override (defaults: `claude-sonnet-5-5` / `gpt-4o-mini`) |
 | `BYTE_PROVIDER` | optional `anthropic`/`openai`/`nvidia` if several keys are set |
 | `BYTE_ACCESS_CODE` | **recommended**: your endpoint is public, so this shared secret stops strangers spending your credits. Enter it once in the Byte tab. |

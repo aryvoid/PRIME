@@ -8,10 +8,11 @@ import { join, relative } from 'node:path'
 function byteApi(mode: string): Plugin {
   const mount = (server: { middlewares: { use: (fn: (req: any, res: any, next: () => void) => void) => void }; ssrLoadModule?: (p: string) => Promise<any> }) => {
     server.middlewares.use(async (req, res, next) => {
-      if (!req.url || !req.url.startsWith('/api/chat')) return next()
+      const isSync = !!req.url && req.url.startsWith('/api/sync')
+      if (!req.url || !(req.url.startsWith('/api/chat') || isSync)) return next()
       try {
         const env = { ...loadEnv(mode, process.cwd(), ''), ...process.env } as Record<string, string | undefined>
-        const mod = server.ssrLoadModule ? await server.ssrLoadModule('/api/_byte.ts') : await import(/* @vite-ignore */ join(process.cwd(), 'api/_byte.ts'))
+        const mod = server.ssrLoadModule ? await server.ssrLoadModule(isSync ? '/api/_sync.ts' : '/api/_byte.ts') : await import(/* @vite-ignore */ join(process.cwd(), isSync ? 'api/_sync.ts' : 'api/_byte.ts'))
         const chunks: Buffer[] = []
         for await (const c of req) chunks.push(c as Buffer)
         const body = chunks.length ? Buffer.concat(chunks) : undefined
@@ -22,7 +23,7 @@ function byteApi(mode: string): Plugin {
           headers,
           body: req.method === 'GET' || req.method === 'HEAD' ? undefined : body,
         })
-        const out: Response = await mod.handleChat(request, env)
+        const out: Response = await (isSync ? mod.handleSync(request, env) : mod.handleChat(request, env))
         res.statusCode = out.status
         out.headers.forEach((v, k) => res.setHeader(k, v))
         res.end(Buffer.from(await out.arrayBuffer()))

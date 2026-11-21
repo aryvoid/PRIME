@@ -5,6 +5,7 @@ import { useStore } from '../lib/store'
 import { validateImport } from '../lib/validate'
 import { isValidTime, todayStr } from '../lib/date'
 import { useInstall } from '../lib/pwa'
+import { CloudBackup } from '../components/CloudBackup'
 import { RoutineEditor } from '../features/fitness/Grooming'
 import { PlanTab } from '../features/fitness/PlanEditor'
 import type { AppData } from '../types'
@@ -189,7 +190,7 @@ export function SettingsPage() {
               ({saveState === 'saving' ? 'saving…' : saveState === 'error' ? 'last save failed' : 'up to date'}).
             </p>
             <p>
-              <span className="text-fg">Sync:</span> none. There is no cloud and no account. Another phone or browser starts empty unless you import a backup.
+              <span className="text-fg">Cloud backup:</span> optional, below. It is a private Supabase backup protected by your access code, not live sync — another device starts empty until you restore.
             </p>
             <p>
               <span className="text-fg">If browser data is cleared</span> (or the app is uninstalled and site data removed), your PRIME data is erased. Export backups regularly.
@@ -205,6 +206,13 @@ export function SettingsPage() {
             </Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={onFile} aria-label="Import backup file" />
           </div>
+        </Card>
+      </section>
+
+      <section className="mt-6">
+        <SectionTitle>Cloud backup</SectionTitle>
+        <Card>
+          <CloudBackup />
         </Card>
       </section>
 

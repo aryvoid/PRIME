@@ -3,6 +3,7 @@ import type { AppData } from '../types'
 import { clearData, loadData, requestPersistence, saveData, getStorageMode } from './db'
 import { defaultData } from './defaults'
 import { hydrate } from './validate'
+import { scheduleAutoPush } from './cloud'
 
 export type SaveState = 'idle' | 'saving' | 'saved' | 'error'
 
@@ -49,6 +50,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     try {
       await saveData(latest.current)
       setSaveState('saved')
+      scheduleAutoPush(latest.current)
     } catch {
       dirty.current = true
       setSaveState('error')
