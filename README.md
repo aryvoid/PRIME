@@ -35,9 +35,9 @@ Byte works in two modes:
 Vercel → Project → Settings → Environment Variables:
 | Variable | Purpose |
 |---|---|
-| `ANTHROPIC_API_KEY` **or** `OPENAI_API_KEY` | enables live Byte |
+| `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` **or** `NVIDIA_API_KEY` | enables live Byte (NVIDIA: key from build.nvidia.com, default model `meta/llama-3.1-70b-instruct`) |
 | `BYTE_MODEL` | optional model override (defaults: `claude-sonnet-5-5` / `gpt-4o-mini`) |
-| `BYTE_PROVIDER` | optional `anthropic`/`openai` if both keys set |
+| `BYTE_PROVIDER` | optional `anthropic`/`openai`/`nvidia` if several keys are set |
 | `BYTE_ACCESS_CODE` | **recommended**: your endpoint is public, so this shared secret stops strangers spending your credits. Enter it once in the Byte tab. |
 
 Redeploy after adding. Locally: copy `.env.example` to `.env`, fill a key, `npm run dev` (the dev server serves `/api/chat` too). Each message can include a text snapshot of your PRIME data; a checkbox in the Byte tab turns that off. The provider costs money per message — that's their pricing, not PRIME's.

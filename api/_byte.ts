@@ -3,14 +3,14 @@
  * so API keys never reach the browser bundle.
  *
  * Environment variables (all server-side, never prefixed with VITE_):
- *   ANTHROPIC_API_KEY   or   OPENAI_API_KEY      — at least one enables live Byte
- *   BYTE_PROVIDER       anthropic | openai        — optional; auto-detected from the key
+ *   ANTHROPIC_API_KEY, OPENAI_API_KEY or NVIDIA_API_KEY — at least one enables live Byte
+ *   BYTE_PROVIDER       anthropic | openai | nvidia — optional; auto-detected from the key
  *   BYTE_MODEL          model id override         — optional
  *   BYTE_ACCESS_CODE    shared secret             — optional but recommended on public deployments
  */
 
 type Env = Record<string, string | undefined>
-type Provider = 'anthropic' | 'openai'
+type Provider = 'anthropic' | 'openai' | 'nvidia'
 
 const SYSTEM_PROMPT = `You are Byte, the personal coaching assistant inside PRIME — a life-management app with two systems:
 NAGI (physical development: beginner home workouts, mobility, posture, grooming) and KIYOTAKA (mental development: learning, reading, memory, critical thinking, decision making, communication).
@@ -35,8 +35,10 @@ function pickProvider(env: Env): Provider | null {
   const forced = env.BYTE_PROVIDER?.toLowerCase()
   if (forced === 'anthropic' && env.ANTHROPIC_API_KEY) return 'anthropic'
   if (forced === 'openai' && env.OPENAI_API_KEY) return 'openai'
+  if (forced === 'nvidia' && env.NVIDIA_API_KEY) return 'nvidia'
   if (env.ANTHROPIC_API_KEY) return 'anthropic'
   if (env.OPENAI_API_KEY) return 'openai'
+  if (env.NVIDIA_API_KEY) return 'nvidia'
   return null
 }
 
@@ -79,18 +81,20 @@ async function callAnthropic(env: Env, system: string, messages: Msg[], signal: 
   return (j.content ?? []).filter((c) => c.type === 'text').map((c) => c.text ?? '').join('').trim()
 }
 
-async function callOpenAI(env: Env, system: string, messages: Msg[], signal: AbortSignal): Promise<string> {
-  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+async function callOpenAI(env: Env, system: string, messages: Msg[], signal: AbortSignal, nvidia = false): Promise<string> {
+  const url = nvidia ? 'https://integrate.api.nvidia.com/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions'
+  const key = nvidia ? env.NVIDIA_API_KEY : env.OPENAI_API_KEY
+  const res = await fetch(url, {
     method: 'POST',
     signal,
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${env.OPENAI_API_KEY}` },
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
     body: JSON.stringify({
-      model: env.BYTE_MODEL || 'gpt-4o-mini',
+      model: env.BYTE_MODEL || (nvidia ? 'meta/llama-3.1-70b-instruct' : 'gpt-4o-mini'),
       max_tokens: 1024,
       messages: [{ role: 'system', content: system }, ...messages],
     }),
   })
-  if (!res.ok) throw new Error(`OpenAI API ${res.status}`)
+  if (!res.ok) throw new Error(`${nvidia ? 'NVIDIA' : 'OpenAI'} API ${res.status}`)
   const j = (await res.json()) as { choices?: { message?: { content?: string } }[] }
   return (j.choices?.[0]?.message?.content ?? '').trim()
 }
@@ -125,7 +129,7 @@ export async function handleChat(request: Request, env: Env): Promise<Response> 
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 30_000)
   try {
-    const reply = provider === 'anthropic' ? await callAnthropic(env, system, parsed.messages, ctrl.signal) : await callOpenAI(env, system, parsed.messages, ctrl.signal)
+    const reply = provider === 'anthropic' ? await callAnthropic(env, system, parsed.messages, ctrl.signal) : await callOpenAI(env, system, parsed.messages, ctrl.signal, provider === 'nvidia')
     if (!reply) return json({ error: 'The model returned an empty reply.' }, 502)
     return json({ reply })
   } catch (e) {
