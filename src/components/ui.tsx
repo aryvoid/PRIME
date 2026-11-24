@@ -102,11 +102,12 @@ export function Checkbox({
     >
       <span
         className={cx(
-          'flex h-6 w-6 items-center justify-center transition-colors',
+          'relative flex h-6 w-6 items-center justify-center transition-colors',
           checked ? 'cut-sm bg-accent text-accent-fg' : 'rounded-[2px] border border-muted/60 bg-transparent',
         )}
       >
         {checked && <Check size={15} strokeWidth={3} />}
+        {checked && <span aria-hidden className="slash-burst" />}
       </span>
     </button>
   )

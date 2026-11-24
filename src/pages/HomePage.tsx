@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { ArrowRight, Flame, Plus } from 'lucide-react'
 import { Button, Card, Chip, Empty, Ring, SectionTitle } from '../components/ui'
 import { useStore } from '../lib/store'
+import { dailyLine } from '../lib/aura'
 import { DAY_NAMES, dayIndex, formatLong, formatShort, formatTime, greeting, todayStr, weekStart } from '../lib/date'
 import {
   computeStreak,
@@ -54,6 +55,10 @@ export function HomePage() {
           {greeting()}
           {name ? `, ${name}` : ''}
         </h1>
+        <p className="mt-2 flex items-center gap-2 text-sm text-ice">
+          <span aria-hidden className="inline-block h-[3px] w-6 -skew-x-[28deg] bg-accent" />
+          {dailyLine()}
+        </p>
       </header>
 
       <Card>
@@ -92,8 +97,8 @@ export function HomePage() {
         <Card>
           {t.list.length === 0 ? (
             <Empty
-              title="Nothing planned today"
-              hint="Add one small, specific task to start."
+              title="Nothing queued."
+              hint="Pick one move. Make it specific."
               action={
                 <Button size="sm" variant="primary" onClick={() => setFormOpen(true)}>
                   <Plus size={14} /> Add task

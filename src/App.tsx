@@ -70,6 +70,11 @@ export function App() {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[232px_1fr]">
       <Intro />
+      <div aria-hidden className="ambient-art" />
+      <div aria-hidden className="hud-corners">
+        <i /><i /><i /><i />
+      </div>
+      <div key={route} aria-hidden className="route-slash" />
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line px-3 py-5 md:flex">
         <div className="mb-7 px-3">
@@ -102,7 +107,7 @@ export function App() {
             <WifiOff size={13} /> Offline — everything except Byte’s live AI still works.
           </div>
         )}
-        <main className="mx-auto w-full max-w-3xl px-4 pb-28 pt-5 safe-top md:px-8 md:pb-12 md:pt-8">{page}</main>
+        <main key={route} className="page-in mx-auto w-full max-w-3xl px-4 pb-28 pt-5 safe-top md:px-8 md:pb-12 md:pt-8">{page}</main>
       </div>
 
       {/* Mobile bottom nav */}

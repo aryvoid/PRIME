@@ -93,11 +93,11 @@ export function relativeDay(s: string, today = todayStr()): string {
 
 export function greeting(now = new Date()): string {
   const h = now.getHours()
-  if (h < 5) return 'Still up'
-  if (h < 12) return 'Good morning'
-  if (h < 17) return 'Good afternoon'
-  if (h < 21) return 'Good evening'
-  return 'Good night'
+  if (h < 5) return 'Still awake'
+  if (h < 12) return 'Morning'
+  if (h < 17) return 'Afternoon'
+  if (h < 21) return 'Evening'
+  return 'Night'
 }
 
 export function nowTime(): string {
