@@ -125,6 +125,8 @@ export function defaultData(): AppData {
     subjects: [],
     studySessions: [],
     events: [],
+    focusSessions: [],
+    ego: { declaration: '', rules: [], updatedAt: '' },
     reflections: {},
     chat: [],
     createdAt: new Date().toISOString(),

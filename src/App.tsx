@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   BookOpen,
   Bot,
@@ -12,6 +12,7 @@ import {
   MoreHorizontal,
   NotebookPen,
   Settings as SettingsIcon,
+  Skull,
   WifiOff,
   X,
   type LucideIcon,
@@ -20,6 +21,9 @@ import { useRoute, navigate, type Route } from './hooks/useRoute'
 import { useOnline } from './lib/pwa'
 import { cx } from './components/ui'
 import { Intro } from './components/Intro'
+import { FocusScreen } from './components/FocusScreen'
+import { EgoPage } from './pages/EgoPage'
+import { useStore } from './lib/store'
 import { HomePage } from './pages/HomePage'
 import { TasksPage } from './pages/TasksPage'
 import { NagiPage } from './pages/NagiPage'
@@ -37,6 +41,7 @@ const NAV: { route: Route; label: string; icon: LucideIcon }[] = [
   { route: 'tasks', label: 'Tasks', icon: CheckSquare },
   { route: 'nagi', label: 'Nagi', icon: Dumbbell },
   { route: 'kiyotaka', label: 'Kiyotaka', icon: Brain },
+  { route: 'ego', label: 'Ego', icon: Skull },
   { route: 'study', label: 'Study Room', icon: GraduationCap },
   { route: 'calendar', label: 'Calendar', icon: CalendarDays },
   { route: 'progress', label: 'Progress', icon: LineChart },
@@ -44,19 +49,29 @@ const NAV: { route: Route; label: string; icon: LucideIcon }[] = [
   { route: 'byte', label: 'Byte', icon: Bot },
   { route: 'settings', label: 'Settings', icon: SettingsIcon },
 ]
-const PRIMARY: Route[] = ['home', 'tasks', 'nagi', 'kiyotaka']
+const PRIMARY: Route[] = ['home', 'tasks', 'ego', 'nagi', 'kiyotaka']
 
 export function App() {
   const route = useRoute()
   const online = useOnline()
   const [more, setMore] = useState(false)
   useReminders()
+  const { data } = useStore()
+  const egoLine = data.ego.declaration
+  useEffect(() => {
+    try {
+      localStorage.setItem('prime-ego-line', egoLine)
+    } catch {
+      /* ignore */
+    }
+  }, [egoLine])
 
   const page = {
     home: <HomePage />,
     tasks: <TasksPage />,
     nagi: <NagiPage />,
     kiyotaka: <KiyotakaPage />,
+    ego: <EgoPage />,
     study: <StudyPage />,
     calendar: <CalendarPage />,
     progress: <ProgressPage />,
@@ -70,6 +85,7 @@ export function App() {
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[232px_1fr]">
       <Intro />
+      <FocusScreen />
       <div aria-hidden className="ambient-art" />
       <div aria-hidden className="hud-corners">
         <i /><i /><i /><i />
@@ -115,7 +131,7 @@ export function App() {
         aria-label="Primary"
         className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-line bg-bg/95 backdrop-blur md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-5">
+        <div className="mx-auto grid max-w-md grid-cols-6">
           {NAV.filter((n) => PRIMARY.includes(n.route)).map(({ route: r, label, icon: Icon }) => (
             <button
               key={r}

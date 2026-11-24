@@ -16,6 +16,8 @@ import {
   todaysPlan,
 } from '../lib/stats'
 import { navigate } from '../hooks/useRoute'
+import { weekReport } from '../lib/ego'
+import { focusStore } from '../lib/focus'
 import { TaskForm } from '../features/tasks/TaskForm'
 import { TaskRow } from '../features/tasks/TaskRow'
 import { ReflectionForm } from '../features/reflection/ReflectionForm'
@@ -30,6 +32,7 @@ export function HomePage() {
   const t = tasksOnDate(data, today)
   const overdue = overdueTasks(data, today)
   const streak = computeStreak(data, today)
+  const ego = weekReport(data, today)
   const { plan, workout } = todaysPlan(data, today)
   const loggedWorkout = data.workoutLogs.find((w) => w.date === today && w.exercises.some((e) => e.status === 'done'))
   const loggedActivity = data.workoutLogs.find((w) => w.date === today && w.kind === 'activity')
@@ -83,6 +86,19 @@ export function HomePage() {
           {overdue.length > 0 && <span className="text-danger"> {overdue.length} overdue.</span>}
         </p>
       </Card>
+
+      <section className="mt-4">
+        <Card>
+          <div className="flex items-center justify-between gap-3">
+            <button className="press min-w-0 text-left" onClick={() => navigate('ego')} aria-label="Open Ego">
+              <div className="text-[11px] tracking-[0.25em] text-muted">THIS WEEK</div>
+              <div className="display text-[28px] text-accent">{ego.rank.name}</div>
+              <div className="text-xs text-muted">{ego.hasData ? `${ego.points} pts · ${ego.focusMin} min focus` : 'Finish something to open the week.'}</div>
+            </button>
+            <Button onClick={() => focusStore.start(25, '')}>Focus 25</Button>
+          </div>
+        </Card>
+      </section>
 
       <section className="mt-6">
         <SectionTitle

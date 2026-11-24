@@ -256,6 +256,24 @@ export function validateImport(input: unknown): ImportResult {
     status: oneOf(o.status, ['planned', 'completed', 'cancelled'] as const, 'planned'),
   }))
 
+  const focusSessions = list('focusSessions', (o, i) => ({
+    id: o.id as string,
+    date: needDate('focusSessions', i, o.date),
+    label: str(o.label).slice(0, 80),
+    plannedMin: Math.max(0, num(o.plannedMin)),
+    minutes: Math.max(0, num(o.minutes)),
+    completed: bool(o.completed),
+    startedAt: str(o.startedAt, new Date().toISOString()),
+  }))
+
+  const ego: AppData['ego'] = isObj(raw.ego)
+    ? {
+        declaration: str(raw.ego.declaration).slice(0, 140),
+        rules: Array.isArray(raw.ego.rules) ? raw.ego.rules.filter((r): r is string => typeof r === 'string').slice(0, 3).map((r) => r.slice(0, 80)) : [],
+        updatedAt: str(raw.ego.updatedAt),
+      }
+    : base.ego
+
   const reflections: AppData['reflections'] = {}
   if (raw.reflections !== undefined) {
     if (!isObj(raw.reflections)) errors.push('"reflections" must be an object keyed by date.')
@@ -315,6 +333,8 @@ export function validateImport(input: unknown): ImportResult {
     subjects,
     studySessions,
     events,
+    focusSessions,
+    ego,
     reflections,
     chat,
     createdAt: str(raw.createdAt, new Date().toISOString()),
@@ -326,6 +346,7 @@ export function validateImport(input: unknown): ImportResult {
     `${books.length} books`,
     `${subjects.length} subjects`,
     `${events.length} events`,
+    `${focusSessions.length} focus sessions`,
     `${Object.keys(reflections).length} reflections`,
   ].join(', ')
   return { ok: true, data, summary }

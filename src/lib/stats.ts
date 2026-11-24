@@ -20,6 +20,7 @@ export function activityDates(d: AppData): Set<string> {
   d.recallAttempts.forEach((r) => s.add(r.date))
   d.readingLogs.forEach((r) => s.add(r.date))
   d.studySessions.forEach((x) => s.add(x.date))
+  d.focusSessions.forEach((x) => x.minutes > 0 && s.add(x.date))
   Object.entries(d.reflections).forEach(([date, r]) => {
     if (r.accomplished || r.learned || r.wentWrong || r.distracted || r.improve) s.add(date)
   })

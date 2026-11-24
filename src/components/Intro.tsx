@@ -19,7 +19,15 @@ function shouldPlay(): boolean {
  *  Plays once per session; tap to skip. */
 export function Intro() {
   const [show, setShow] = useState(shouldPlay)
-  const [line] = useState(randomLine)
+  const [line] = useState(() => {
+    try {
+      const mine = localStorage.getItem('prime-ego-line')
+      if (mine && mine.trim()) return mine.trim()
+    } catch {
+      /* ignore */
+    }
+    return randomLine()
+  })
 
   useEffect(() => {
     if (!show) return

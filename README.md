@@ -51,3 +51,10 @@ Redeploy after adding. Locally: copy `.env.example` to `.env`, fill a key, `npm 
 
 ## Structure
 `src/pages` (screens) · `src/features` (tasks, fitness, learning, study, calendar, reflection) · `src/lib` (store, IndexedDB, stats, validation, summary) · `api/` (server) · `public/` (manifest, service worker, icons).
+
+## Ego (focus, rank, weekly evaluation)
+
+- **Declaration**: one sentence plus up to 3 rules. It opens the app every time (intro).
+- **Focus mode**: full-screen timer (1–180 min), timestamp-based so it survives reloads, keeps the screen awake where supported. Only real minutes are logged; an early stop logs what ran, under a minute logs nothing.
+- **Weekly rank**: Unranked → Reserve → Challenger → Striker → Egoist → Monster, from a transparent, capped points tally of what you actually did (Mon–today). Nothing is ever subtracted; rest days and skipped workouts cost nothing. "How points work" on the Ego page shows every part.
+- **Evaluation**: a match-report reveal of the week with the weakest area (rule-based, no AI) and one next move.

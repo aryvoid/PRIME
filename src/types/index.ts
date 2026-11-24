@@ -201,6 +201,22 @@ export interface ChatMessage {
   at: string
 }
 
+export interface FocusSession {
+  id: string
+  date: string // local YYYY-MM-DD the session ended on
+  label: string
+  plannedMin: number
+  minutes: number // minutes actually focused (an early stop logs what was done, never 0)
+  completed: boolean
+  startedAt: string // ISO
+}
+
+export interface EgoProfile {
+  declaration: string
+  rules: string[] // up to 3 personal rules
+  updatedAt: string
+}
+
 export interface Settings {
   theme: 'dark' | 'light'
   notifyTasks: boolean
@@ -228,6 +244,8 @@ export interface AppData {
   subjects: Subject[]
   studySessions: StudySession[]
   events: CalEvent[]
+  focusSessions: FocusSession[]
+  ego: EgoProfile
   reflections: Record<string, Reflection>
   chat: ChatMessage[]
   createdAt: string

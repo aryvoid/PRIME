@@ -5,6 +5,7 @@ export type Route =
   | 'tasks'
   | 'nagi'
   | 'kiyotaka'
+  | 'ego'
   | 'study'
   | 'calendar'
   | 'progress'
@@ -12,7 +13,7 @@ export type Route =
   | 'byte'
   | 'settings'
 
-const ROUTES: Route[] = ['home', 'tasks', 'nagi', 'kiyotaka', 'study', 'calendar', 'progress', 'reflect', 'byte', 'settings']
+const ROUTES: Route[] = ['home', 'tasks', 'nagi', 'kiyotaka', 'ego', 'study', 'calendar', 'progress', 'reflect', 'byte', 'settings']
 
 function read(): Route {
   const h = window.location.hash.replace(/^#\/?/, '').split('?')[0]

@@ -15,6 +15,7 @@ import {
   workoutDoneDays,
   minutesLearned,
 } from './stats'
+import { verdict, weekReport } from './ego'
 
 /**
  * Plain-text snapshot of the user's real data. Used in two places:
@@ -96,6 +97,12 @@ export function buildSummary(d: AppData, today = todayStr()): string {
   L.push(`- Tasks: ${tr.done}/${tr.total} due tasks completed${tr.rate === null ? '' : ` (${tr.rate}%)`}`)
   L.push(`- Planned workout days: ${planned.length}; workouts done on ${planned.filter((x) => doneDays.has(x)).length} of them (skipping is fine, not a failure)`)
   L.push(`- Learning/study minutes: ${minutesLearned(d, from7, today)}`)
+
+  const wr = weekReport(d, today)
+  L.push(`THIS WEEK (Mon–today): ${wr.points} ego points, rank ${wr.rank.name}; focus ${wr.focusMin} min in ${wr.focusSessions} session(s); tasks ${wr.tasks.done}/${wr.tasks.planned}`)
+  const vd = verdict(wr)
+  if (vd.gap) L.push(`- Weakest area (rule-based): ${vd.gap}`)
+  if (d.ego.declaration) L.push(`USER'S OWN DECLARATION: "${d.ego.declaration}"${d.ego.rules.length ? ' Rules: ' + d.ego.rules.map((r) => `"${r}"`).join('; ') : ''}`)
 
   const refl = d.reflections[today] ?? d.reflections[addDays(today, -1)]
   if (refl && refl.improve) L.push(`- Latest reflection says to improve: ${refl.improve}`)
