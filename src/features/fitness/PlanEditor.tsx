@@ -211,7 +211,7 @@ export function WorkoutsEditor() {
             </div>
             <div className="mb-2 text-xs text-muted">Exercises</div>
             {editing.exercises.map((e) => (
-              <div key={e.id} className="mb-3 rounded-xl border border-line p-3">
+              <div key={e.id} className="mb-3 rounded-[3px] border border-line p-3">
                 <div className="flex items-center gap-2">
                   <Input
                     aria-label="Exercise name"

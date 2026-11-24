@@ -96,7 +96,7 @@ export function ReadingTab() {
                 ) : (
                   <div className="mt-2 text-[11px] text-muted">Set total pages to see progress and a daily target.</div>
                 )}
-                {b.notes && <p className="mt-2 whitespace-pre-wrap rounded-xl bg-bg p-2 text-xs text-muted">{b.notes}</p>}
+                {b.notes && <p className="mt-2 whitespace-pre-wrap rounded-[3px] bg-bg p-2 text-xs text-muted">{b.notes}</p>}
                 {logs.length > 0 && <div className="mt-2 text-[11px] text-muted">{logs.reduce((s, l) => s + l.pages, 0)} pages logged in {logs.length} sessions</div>}
                 <div className="mt-3 flex flex-wrap items-center gap-1">
                   {b.status !== 'finished' && (

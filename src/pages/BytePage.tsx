@@ -214,7 +214,7 @@ function Chat({ needsCode }: { needsCode: boolean }) {
 
       <div className="space-y-3" aria-live="polite">
         {data.chat.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-line p-4">
+          <div className="rounded-[3px] border border-dashed border-line p-4">
             <p className="text-sm">Ask Byte anything about your plan. Try:</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {QUICK.map((q) => (
@@ -229,7 +229,7 @@ function Chat({ needsCode }: { needsCode: boolean }) {
           <div key={m.id} className={cx('flex', m.role === 'user' ? 'justify-end' : 'justify-start')}>
             <div
               className={cx(
-                'max-w-[88%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed',
+                'max-w-[88%] whitespace-pre-wrap rounded-[3px] px-3.5 py-2.5 text-sm leading-relaxed',
                 m.role === 'user' ? 'bg-accent text-accent-fg' : 'border border-line bg-surface',
               )}
             >
@@ -243,7 +243,7 @@ function Chat({ needsCode }: { needsCode: boolean }) {
           </div>
         )}
         {error && (
-          <div role="alert" className="rounded-2xl border border-danger/40 p-3 text-sm">
+          <div role="alert" className="rounded-[3px] border border-danger/40 p-3 text-sm">
             <p className="text-danger">{error}</p>
             {lastIsUser && (
               <Button size="sm" className="mt-2" onClick={() => void request()} disabled={loading}>
@@ -256,7 +256,7 @@ function Chat({ needsCode }: { needsCode: boolean }) {
       </div>
 
       <form
-        className="sticky bottom-20 mt-4 flex items-end gap-2 rounded-2xl border border-line bg-surface p-2 md:bottom-4"
+        className="sticky bottom-20 mt-4 flex items-end gap-2 rounded-[3px] border border-line bg-surface p-2 md:bottom-4"
         onSubmit={(e) => {
           e.preventDefault()
           send(input)

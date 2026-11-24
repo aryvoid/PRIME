@@ -120,7 +120,7 @@ export function RecallSection() {
               </p>
             )}
             {revealed && (
-              <div className="mt-4 space-y-3 rounded-xl border border-line bg-bg p-3 text-sm">
+              <div className="mt-4 space-y-3 rounded-[3px] border border-line bg-bg p-3 text-sm">
                 <Chip tone="accent">Your original notes</Chip>
                 <div className="whitespace-pre-wrap text-muted">{active.remembered}</div>
                 <ul className="list-disc space-y-1 pl-5">

@@ -17,7 +17,7 @@ export function Card({
   return (
     <div
       onClick={onClick}
-      className={cx('rounded-2xl border border-line bg-surface p-4', onClick && 'cursor-pointer', className)}
+      className={cx('prime-card rounded-[3px] border border-line bg-surface p-4', onClick && 'cursor-pointer', className)}
     >
       {children}
     </div>
@@ -27,7 +27,10 @@ export function Card({
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="mb-2 flex items-center justify-between gap-2">
-      <h2 className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{children}</h2>
+      <h2 className="flex items-center gap-2 font-display text-[17px] font-bold tracking-wide text-fg">
+        <span aria-hidden className="inline-block h-3.5 w-1 -skew-x-[18deg] bg-accent" />
+        {children}
+      </h2>
       {right}
     </div>
   )
@@ -41,17 +44,17 @@ export function Button({
   ...p
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: BtnVariant; size?: 'sm' | 'md' }) {
   const v: Record<BtnVariant, string> = {
-    primary: 'bg-accent text-accent-fg font-medium hover:opacity-90',
+    primary: 'cut btn-sweep bg-accent text-accent-fg font-semibold hover:brightness-110',
     ghost: 'text-muted hover:text-fg hover:bg-surface2',
-    outline: 'border border-line text-fg hover:bg-surface2',
-    danger: 'border border-danger/50 text-danger hover:bg-danger/10',
+    outline: 'border border-line text-fg hover:border-accent/60 hover:bg-accent-soft',
+    danger: 'border border-danger/60 text-danger hover:bg-danger/10',
   }
   return (
     <button
       type="button"
       {...p}
       className={cx(
-        'inline-flex items-center justify-center gap-1.5 rounded-xl transition-colors',
+        'press inline-flex items-center justify-center gap-1.5 rounded-[3px]',
         size === 'sm' ? 'min-h-9 px-3 text-sm' : 'min-h-11 px-4 text-sm',
         v[variant],
         className,
@@ -72,7 +75,7 @@ export function IconButton({
       title={label}
       {...p}
       className={cx(
-        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-muted transition-colors hover:bg-surface2 hover:text-fg',
+        'press inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[3px] text-muted hover:bg-surface2 hover:text-accent',
         className,
       )}
     />
@@ -99,8 +102,8 @@ export function Checkbox({
     >
       <span
         className={cx(
-          'flex h-6 w-6 items-center justify-center rounded-lg border transition-colors',
-          checked ? 'border-accent bg-accent text-accent-fg' : 'border-muted/60 bg-transparent',
+          'flex h-6 w-6 items-center justify-center transition-colors',
+          checked ? 'cut-sm bg-accent text-accent-fg' : 'rounded-[2px] border border-muted/60 bg-transparent',
         )}
       >
         {checked && <Check size={15} strokeWidth={3} />}
@@ -125,7 +128,7 @@ export function Chip({
     warn: 'border-warn/40 text-warn',
   }[tone]
   return (
-    <span className={cx('inline-flex items-center rounded-full border px-2 py-0.5 text-[11px]', t, className)}>
+    <span className={cx('inline-flex items-center rounded-[2px] border px-2 py-0.5 text-[11px]', t, className)}>
       {children}
     </span>
   )
@@ -145,7 +148,7 @@ export function Segmented<T extends string>({
   return (
     <div
       role="tablist"
-      className={cx('scroll-hide flex gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1', className)}
+      className={cx('scroll-hide flex gap-1 overflow-x-auto rounded-[3px] border border-line bg-surface p-1', className)}
     >
       {options.map((o) => (
         <button
@@ -154,8 +157,8 @@ export function Segmented<T extends string>({
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'min-h-9 flex-1 whitespace-nowrap rounded-lg px-3 text-sm transition-colors',
-            value === o.value ? 'bg-accent text-accent-fg font-medium' : 'text-muted hover:text-fg',
+            'press min-h-9 flex-1 whitespace-nowrap px-3 text-sm',
+            value === o.value ? 'slant bg-accent font-semibold text-accent-fg' : 'text-muted hover:text-fg',
           )}
         >
           {o.label}
@@ -167,7 +170,7 @@ export function Segmented<T extends string>({
 
 export function Empty({ title, hint, action }: { title: string; hint?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-line px-4 py-8 text-center">
+    <div className="rounded-[3px] border border-dashed border-line px-4 py-8 text-center">
       <p className="text-sm text-fg">{title}</p>
       {hint && <p className="mx-auto mt-1 max-w-xs text-xs text-muted">{hint}</p>}
       {action && <div className="mt-3 flex justify-center">{action}</div>}
@@ -179,13 +182,13 @@ export function Bar({ value, className }: { value: number; className?: string })
   const v = Math.max(0, Math.min(100, value))
   return (
     <div
-      className={cx('h-1.5 w-full overflow-hidden rounded-full bg-surface2', className)}
+      className={cx('h-1.5 w-full overflow-hidden rounded-[1px] bg-surface2', className)}
       role="progressbar"
       aria-valuenow={Math.round(v)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${v}%` }} />
+      <div className="h-full bg-accent transition-[width] duration-300" style={{ width: `${v}%`, clipPath: v > 0 && v < 100 ? 'polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)' : undefined }} />
     </div>
   )
 }
@@ -206,13 +209,13 @@ export function Ring({ value, size = 84, label }: { value: number; size?: number
           fill="none"
           stroke="var(--accent)"
           strokeWidth={stroke}
-          strokeLinecap="round"
+          strokeLinecap="butt"
           strokeDasharray={c}
           strokeDashoffset={c - (c * v) / 100}
           style={{ transition: 'stroke-dashoffset 0.4s ease' }}
         />
       </svg>
-      <div className="absolute inset-0 flex items-center justify-center text-lg font-semibold tabular-nums">
+      <div className="num absolute inset-0 flex items-center justify-center text-2xl">
         {Math.round(v)}%
       </div>
     </div>
@@ -252,10 +255,10 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={id}
-        className="anim-sheet relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl border border-line bg-surface sm:max-w-lg sm:rounded-3xl"
+        className="anim-sheet relative flex max-h-[92dvh] w-full flex-col rounded-t-md border border-line border-t-accent bg-surface sm:max-w-lg sm:rounded-[4px]"
       >
         <div className="flex items-center justify-between px-5 pt-4 pb-2">
-          <h3 id={id} className="text-base font-semibold">
+          <h3 id={id} className="font-display text-xl font-bold tracking-wide">
             {title}
           </h3>
           <IconButton label="Close" onClick={onClose}>
@@ -333,7 +336,7 @@ export function Field({
 }
 
 const inputCls =
-  'w-full rounded-xl border border-line bg-bg px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent'
+  'w-full rounded-[3px] border border-line bg-bg px-3 py-2.5 text-sm outline-none transition-colors focus:border-accent focus:shadow-[0_0_0_3px_var(--accent-soft)]'
 
 export function Input(p: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input {...p} className={cx(inputCls, p.className)} />
@@ -349,7 +352,7 @@ export function PageHeader({ title, subtitle, right }: { title: string; subtitle
   return (
     <div className="mb-4 flex items-start justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="display text-[40px] text-fg">{title}<span className="text-accent">.</span></h1>
         {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
       </div>
       {right}

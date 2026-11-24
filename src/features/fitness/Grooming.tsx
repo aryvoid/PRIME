@@ -27,7 +27,7 @@ function DayPicker({ value, onChange }: { value: number[]; onChange: (v: number[
               aria-label={d}
               onClick={() => onChange(on ? value.filter((x) => x !== i) : [...value, i])}
               className={cx(
-                'h-9 flex-1 rounded-lg border text-[11px]',
+                'h-9 flex-1 rounded-[3px] border text-[11px]',
                 on ? 'border-accent bg-accent-soft text-accent' : 'border-line text-muted',
               )}
             >

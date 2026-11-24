@@ -118,7 +118,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     if (!data) return
     document.documentElement.setAttribute('data-theme', data.settings.theme)
     const meta = document.querySelector('meta[name="theme-color"]')
-    meta?.setAttribute('content', data.settings.theme === 'dark' ? '#0b0c0d' : '#f6f7f5')
+    meta?.setAttribute('content', data.settings.theme === 'dark' ? '#08070b' : '#f2f0f6')
     try {
       localStorage.setItem('prime-theme', data.settings.theme)
     } catch {

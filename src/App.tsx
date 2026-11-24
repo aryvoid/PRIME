@@ -19,6 +19,7 @@ import {
 import { useRoute, navigate, type Route } from './hooks/useRoute'
 import { useOnline } from './lib/pwa'
 import { cx } from './components/ui'
+import { Intro } from './components/Intro'
 import { HomePage } from './pages/HomePage'
 import { TasksPage } from './pages/TasksPage'
 import { NagiPage } from './pages/NagiPage'
@@ -68,13 +69,14 @@ export function App() {
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[232px_1fr]">
+      <Intro />
       {/* Desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line px-3 py-5 md:flex">
-        <div className="mb-6 px-3">
-          <div className="text-lg font-semibold tracking-tight">
+        <div className="mb-7 px-3">
+          <div className="display text-[34px]">
             PRIME<span className="text-accent">.</span>
           </div>
-          <div className="text-[11px] uppercase tracking-[0.16em] text-muted">Nagi × Kiyotaka</div>
+          <div className="mt-1 text-xs tracking-[0.28em] text-muted">NAGI × KIYOTAKA</div>
         </div>
         <nav className="flex flex-1 flex-col gap-0.5">
           {NAV.map(({ route: r, label, icon: Icon }) => (
@@ -83,8 +85,8 @@ export function App() {
               onClick={() => navigate(r)}
               aria-current={route === r ? 'page' : undefined}
               className={cx(
-                'flex min-h-10 items-center gap-3 rounded-xl px-3 text-sm transition-colors',
-                route === r ? 'bg-accent-soft text-accent' : 'text-muted hover:bg-surface2 hover:text-fg',
+                'press flex min-h-10 items-center gap-3 rounded-[2px] px-3 text-sm',
+                route === r ? 'nav-on font-semibold text-fg' : 'text-muted hover:bg-surface2 hover:text-fg',
               )}
             >
               <Icon size={18} />
@@ -115,18 +117,19 @@ export function App() {
               onClick={() => navigate(r)}
               aria-current={route === r ? 'page' : undefined}
               className={cx(
-                'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]',
-                route === r ? 'text-accent' : 'text-muted',
+                'press relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]',
+                route === r ? 'text-fg' : 'text-muted',
               )}
             >
-              <Icon size={20} />
+              {route === r && <span aria-hidden className="absolute top-0 h-[3px] w-9 -skew-x-[28deg] bg-accent shadow-[0_0_12px_var(--accent)]" />}
+              <Icon size={20} className={route === r ? 'text-accent' : undefined} />
               {label}
             </button>
           ))}
           <button
             onClick={() => setMore(true)}
             className={cx(
-              'flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]',
+              'press relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px]',
               moreActive ? 'text-accent' : 'text-muted',
             )}
           >
@@ -139,7 +142,7 @@ export function App() {
       {more && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="anim-fade absolute inset-0 bg-black/60" onClick={() => setMore(false)} aria-hidden />
-          <div className="anim-sheet safe-bottom absolute inset-x-0 bottom-0 rounded-t-3xl border border-line bg-surface p-4">
+          <div className="anim-sheet safe-bottom absolute inset-x-0 bottom-0 rounded-t-md border border-line border-t-accent bg-surface p-4">
             <div className="mb-3 flex items-center justify-between">
               <span className="text-sm font-medium">More</span>
               <button aria-label="Close menu" onClick={() => setMore(false)} className="p-2 text-muted">
@@ -155,8 +158,8 @@ export function App() {
                     navigate(r)
                   }}
                   className={cx(
-                    'flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border border-line text-xs',
-                    route === r ? 'border-accent/50 text-accent' : 'text-fg',
+                    'press flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-[3px] border border-line text-xs',
+                    route === r ? 'border-accent/60 bg-accent-soft text-accent' : 'text-fg',
                   )}
                 >
                   <Icon size={20} />

@@ -92,7 +92,7 @@ export function CalendarPage() {
                 onClick={() => setSel(d)}
                 aria-pressed={d === sel}
                 className={cx(
-                  'flex min-h-16 flex-col items-center justify-center rounded-xl border text-xs',
+                  'flex min-h-16 flex-col items-center justify-center rounded-[3px] border text-xs',
                   d === sel ? 'border-accent bg-accent-soft text-accent' : 'border-line',
                   d === today && d !== sel && 'text-accent',
                 )}
@@ -214,7 +214,7 @@ function MonthGrid({
               aria-label={`${formatLong(d)}${hasEv ? ', has events' : ''}${hasTask ? ', has tasks' : ''}`}
               aria-pressed={d === sel}
               className={cx(
-                'flex min-h-12 flex-col items-center justify-center rounded-xl border text-sm',
+                'flex min-h-12 flex-col items-center justify-center rounded-[3px] border text-sm',
                 d === sel ? 'border-accent bg-accent-soft' : 'border-transparent hover:bg-surface2',
                 !inMonth && 'text-muted/50',
                 d === today && 'font-semibold text-accent',

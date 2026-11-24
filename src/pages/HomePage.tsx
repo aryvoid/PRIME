@@ -50,7 +50,7 @@ export function HomePage() {
     <div>
       <header className="mb-5">
         <p className="text-sm text-muted">{formatLong(today)}</p>
-        <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">
+        <h1 className="display mt-1 text-[38px]">
           {greeting()}
           {name ? `, ${name}` : ''}
         </h1>
@@ -241,7 +241,7 @@ export function HomePage() {
           setEditing(null)
           setFormOpen(true)
         }}
-        className="fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-accent-fg shadow-lg md:bottom-8 md:right-8"
+        className="fixed bottom-20 right-4 z-30 flex h-14 w-14 items-center justify-center cut btn-sweep press bg-accent text-accent-fg drop-shadow-[0_6px_14px_rgba(255,45,70,0.35)] md:bottom-8 md:right-8"
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >
         <Plus size={24} />

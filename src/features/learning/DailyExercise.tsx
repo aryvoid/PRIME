@@ -68,7 +68,7 @@ export function DailyExercise() {
       </div>
       <p className="text-sm leading-relaxed">{prompt}</p>
       {done ? (
-        <div className="mt-3 rounded-xl border border-line bg-bg p-3 text-sm text-muted whitespace-pre-wrap">{done.response}</div>
+        <div className="mt-3 rounded-[3px] border border-line bg-bg p-3 text-sm text-muted whitespace-pre-wrap">{done.response}</div>
       ) : (
         <div className="mt-3">
           <Textarea

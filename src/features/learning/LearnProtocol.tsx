@@ -205,7 +205,7 @@ function StudyTimer({ onMinutes }: { onMinutes: (m: number) => void }) {
   const mm = String(Math.floor(secs / 60)).padStart(2, '0')
   const ss = String(secs % 60).padStart(2, '0')
   return (
-    <div className="mb-3 flex items-center gap-3 rounded-xl border border-line bg-bg p-3">
+    <div className="mb-3 flex items-center gap-3 rounded-[3px] border border-line bg-bg p-3">
       <div className="text-2xl font-semibold tabular-nums" aria-live="off">
         {mm}:{ss}
       </div>
